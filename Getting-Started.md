@@ -7,6 +7,15 @@ Swill SDK accepts a config object with the following properties:
 | `httpInterval` | `5000` | The interval with which to retrieve data from the CBPi server. |
 | `socketAddress` | `http://localhost:5000` | The WebSocket/Socket.IO address of the CBPi server. |
 
+**Sample code:**
+```javascript
+const sdk = SwillSDK({
+  httpAddress: 'http://localhost:5000',
+  httpInterval: 5000,
+  socketAddress: 'http://localhost:5000'
+});
+```
+
 ## SDK Properties
 The initialization function will return a SDK object with the following exports:
 
