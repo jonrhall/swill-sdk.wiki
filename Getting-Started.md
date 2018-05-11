@@ -1,5 +1,7 @@
 ## Initialization
-Swill SDK accepts a config object with the following properties:
+By default, Swill SDK assumes your CraftBeerPi3 HTTP and websocket servers are both located at `http://localhost:5000`. This is normally fine if you haven't configured custom ports and routing for your CBPi instance.
+
+If you are running the your code on another machine, host or port entirely, you will need to tell the SDK where to look for CraftBeerPi. Those overrides are provided in the form of a configuration object you pass to Swill SDK with the following properties:
 
 | Property | Default Value | Description |
 | - | - | - |
