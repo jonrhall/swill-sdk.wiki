@@ -21,6 +21,6 @@ The initialization function will return a SDK object with the following exports:
 
 | Property | Wiki | Description |
 | - | - | - |
-| `socketClient` | [Socket Client](www.google.com) | A websocket client, wrapping the CraftBeerPi events interface. |
 | `httpClient` | [HTTP Client](www.google.com) | The HTTP client that the SDK uses to communicate with CraftBeerPi. |
 | `resources` | [Resources](www.google.com) | A resources object, containing all of the base-level resources that CraftBeerPi operates with (kettles, actors, etc.) |
+| `socketClient` | [Socket Client](www.google.com) | A websocket client, wrapping the CraftBeerPi events interface. |
