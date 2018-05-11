@@ -50,3 +50,13 @@ console.log(kettles[0].target_temp) // 100
 console.log(await promise) // {agitator: "", automatic: null, config: {…}, target_temp: "132", id: 1, …} (the updated sensor object itself)
 console.log(kettles[0].target_temp) // 132
 ```
+
+## Development server
+
+Inside of the install location for Swill SDK, if you run the command `npm run dev:server` you will spawn a continuously running development server. Open your browser to `http://<ip-address>:8080/index.html` and open the browser's development console. Here is a sample set of commands you can run:
+```javascript
+> const sdk = SwillSDK({socketAddress:`http://${window.location.hostname}:5000`,httpAddress:`http://${window.location.hostname}:5000`});
+> undefined
+> await sdk.resources.actors.getActors();
+> // See what happens next :)
+```
