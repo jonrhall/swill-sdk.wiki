@@ -1,0 +1,52 @@
+Swill SDK can be used as both a Node module and a client-side library. When `npm install` is run, the client sdk is automatically bundled into `lib/swill-sdk.min.js`.
+
+Keep in mind, you will always need a running CraftBeerPi3 instance for Swill SDK to talk to.
+
+## Client-side
+
+All that is needed to use Swill SDK in the browser is to include it in a script tag in your app:
+```html
+<script src="swill-sdk.min.js"></script>
+```
+The SDK itself will be available on the on global scope via `window.SwillSDK`.
+
+## Node.js
+
+Install the sdk as a dependency of your node project:
+```shell
+ npm i -D https://github.com/jonrhall/swill-sdk
+```
+
+Require it as part of your project:
+```javascript
+const SwillSDK = require('swill-sdk');
+
+... do something
+```
+
+## Example SDK client
+
+```javascript
+// Import the library
+const SwillSDK = require('swill-sdk');
+
+// Instantiate SDK
+const sdk = SwillSDK();
+
+// Do basic things, like listen for events you think you'd like to do something with.
+sdk.resources.sensors.onUpdate((event, data) =>
+    console.log('A sensor update occurred! ${event}, ${data}'));
+
+// Control specific resources, like actors, and get their configuration.
+// Get the actors available:
+const actors = await sdk.resources.actors.getActors();
+
+// Perform more advanced tasks, like setting a kettle's target temperature.
+// Get the kettles list, and set the target temperature to 132. Assume old temp is 100.
+const kettles = await sdk.resources.kettles.getKettles(),
+  promise = kettles[0].setState({target_temp: 132});
+// Before the promise resolves, the temperature will not be updated
+console.log(kettles[0].target_temp) // 100
+console.log(await promise) // {agitator: "", automatic: null, config: {…}, target_temp: "132", id: 1, …} (the updated sensor object itself)
+console.log(kettles[0].target_temp) // 132
+```
