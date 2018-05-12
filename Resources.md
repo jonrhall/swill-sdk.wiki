@@ -17,7 +17,7 @@ Each top-level resource has three methods that can be called*:
 
 | Method | Param | Return Type | Description |
 | - | - | - | - |
-| `get<<ResourceNameSingular>>Type` | _n/a_ | Promise | Gets a list of all the possible types available. |
+| `get<<ResourceNameSingular>>Types` | _n/a_ | Promise | Gets a list of all the possible types available. |
 | `get<<ResourceNamePlural>>` | _n/a_ | Promise | Gets all of the instances of a given resource. |
 | `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a given resource.  |
 
