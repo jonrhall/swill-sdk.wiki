@@ -7,6 +7,7 @@ Actors resources are heaters, pumps, power outlets--anything that you might want
 | `getActorTypes` | _n/a_ | Promise | Fetches a list of all available actor types/properties. |
 | `getActors` | _n/a_ | Promise | Fetches a list of all available actors. |
 | `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a given resource.  |
+| `setTimer` | (actor, seconds) | Promise | Toggles the `timer` state on a given actor for a given number of seconds. |
 
 ## Actor Object Description
 
@@ -14,13 +15,14 @@ This is Swill's best estimation of what an Actor's settings do. They largely are
 
 | Property | Type | Value Range | Description |
 | - | - | - | - |
-| `config` | Object | _n/a_ | An object of configurable properties based on the actor type. |
+| `config` | Object | _n/a_ | An object of configurable properties based on the [actor type](#actor-types). |
 | `hide` | Number | `0\|1` | Hide the actor on the dashboard. |
 | `id` | Number | Not Editable | The unique identifier for the actor. |
 | `instance` | Number | Not Editable | ??? |
 | `name` | String | `*` | The label for the actor. |
 | `power` | Number | `[1-100]` | A power percentage for the actor. |
 | `state` | Number | `0\|1` | The on/off state for the actor. 0 is off, 1 is on. |
+| `timer` | Timestamp | e.g. `1526364819` | If this parameter is set, CraftBeerPi will keep the actor state `1` (on) until the time runs past the timestamp |
 | `type` | String | `Dummy\|GPIOPWM\|GPIOSimple\|RelayBoard` | The type of actor. |
 
 ## Actor Types
