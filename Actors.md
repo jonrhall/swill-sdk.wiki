@@ -35,3 +35,16 @@ _Note: the full type objects returned from the SDK contain more configuration th
 | GPIOPWM | `{ frequency: Number, gpio: [0-27] }` | GPIO control with added PWM modulation. |
 | GPIOSimple | `{ gpio: [0-27] }` | Simple GPIO control. |
 | RelayBoard | `{ gpio: [0-27] }` | Relay board control via GPIO. |
+
+## Actor Events
+
+You can subscribe to actor events using the `onUpdate` function. Your registered function will be called with the following data as a tuple: (event_name, updated_actor). The `onUpdate` function itself returns a function that allows the caller to unsubscribe/deregister the listener at some point in the future.
+
+**Example event handler**
+```javascript
+const unsubcribe = sdk.resources.actors.onUpdate((event_name, updated_actor) => 
+  console.log(`${event_name}: ${JSON.stringify(updated_actor)}`));
+// When the actor is turned on/off, or any other action that triggers an update, this log occurs:
+// SWITCH_ACTOR: { ... }
+unsubcribe (); // No more events
+```
