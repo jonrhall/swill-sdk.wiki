@@ -1,13 +1,11 @@
 ## Description
-The Config resource is responsible for basic CraftBeerPi system configuration--things like your brewery name, temperature units, webserver port, etc.
-
-This is the only resource that behaves fundamentally different than all the others in the sense that it does not represent a list of the Config resource type, but rather, a collection of configurations that Swill exposes via the Config resource object.
+The Config object is responsible for basic CraftBeerPi system configuration via properties--things like your brewery name, temperature units, port number, etc.
 
 ## Methods
 | Method | Param | Return Type | Description |
 | - | - | - | - |
 | `getConfig` | _n/a_ | Promise | Fetches a list of all available configuration properties CraftBeerPi exposes. |
-| `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a given resource.  |
+| `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the configuration properties.  |
 
 ## Property Descriptions
 
@@ -39,23 +37,28 @@ Each configuration property is able to be changed by using the `setValue` functi
 
 ```javascript
 // Returns a list of configurable properties
-const config = await sdk.resources.config.getConfig(); 
+const config = await sdk.config.getConfig(); 
 // Returns {description: "Your brewery name", name: "brewery_name", options: null, type: "text", value: "MyTestBrewery4", …}
 const updatedProperty = await config.brewery_name.setValue('MyTestBrewery4');
 ```
 
 ## Events
 
-You can subscribe to configuration updates using the `onUpdate` function. Your registered function will be called with the following data as a tuple: (event_name, updated_property). The `onUpdate` function itself returns a function that allows the caller to unsubscribe/deregister the listener at some point in the future.
+You can subscribe to property updates using the `onUpdate` function. Your registered function will be called with the following data as a tuple: (event_name, updated_property). The `onUpdate` function itself returns a function that allows the caller to unsubscribe/deregister the listener at some point in the future.
 
 Possible configuration events:
 - `UPDATE_CONFIG`
 
 **Example event handler**
 ```javascript
-const unsubcribe = sdk.resources.config.onUpdate((event_name, updated_property) => 
+const unsubcribe = sdk.config.onUpdate((event_name, updated_property) => 
   console.log(`${event_name}: ${JSON.stringify(updated_property)}`));
+
+// Change a config value
+const config = await sdk.config.getConfig();
+await config.brewery_name.setValue('New Brewery Name');
+
 // When the brew name is changed, or any other action that triggers an update, this log occurs:
-// UPDATE_CONFIG: { ... }
+// UPDATE_CONFIG: {description: "Your brewery name", name: "brewery_name", options: null, type: "text", value: "New Brewery Name", …}
 unsubcribe (); // No more events
 ```
