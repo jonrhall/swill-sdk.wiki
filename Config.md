@@ -19,19 +19,19 @@ This is Swill's best estimation of what each configurable property does.
 | `brew_name | Text | `*` | The name of the current brew. |
 | `brewery_name` | Text | `*` | The name of the brewery. |
 | `buzzer` | Number | `[0-27]` | The buzzer GPIO pin. |
-| `buzzer_beep_level` | Text | `HIGH|LOW` | The beeping level for the buzzer. |
-| `donation_notification` | Text | `YES|NO` | Whether or not to enable the repeated donation notification. |
+| `buzzer_beep_level` | Text | `HIGH\|LOW` | The beeping level for the buzzer. |
+| `donation_notification` | Text | `YES\|NO` | Whether or not to enable the repeated donation notification. |
 | `kettle_cols` | Number | `[1-10]` | The width of the kettle widget on brewing dashboard. |
-| `port` | Number | [0-9999] | The port to serve the HTTP and Websocket servers on. |
+| `port` | Number | `[0-9999]` | The port to serve the HTTP and Websocket servers on. |
 | `sensor_cols` | Number | `[1-10]` | The width of a sensor widget on the brewing dashboard. |
-| `setup` | Text | `YES|NO` | Show the setup dialog. |
-| `step_boil` | Text | `BoilStep|ChilStep|MashInStep|MashStep|PumpStep` | Default boil step type. |
+| `setup` | Text | `YES\|NO` | Show the setup dialog. |
+| `step_boil` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default boil step type. |
 | `step_boil_kettle` | Number | `KettleId` | Default boil tun, specified by the id of the kettle. |
-| `step_chil` | Text | `BoilStep|ChilStep|MashInStep|MashStep|PumpStep` | Default chill step type. |
-| `step_mash` | Text | `BoilStep|ChilStep|MashInStep|MashStep|PumpStep` | Default mash step type. |
+| `step_chil` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default chill step type. |
+| `step_mash` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash step type. |
 | `step_mash_kettle` | Number | `KettleId` | Default mash tun, specified by the id of the kettle. |
-| `step_mashin` | Text | `BoilStep|ChilStep|MashInStep|MashStep|PumpStep` | Default mash in step type. |
-| `unit` | Text | `C|F` | Type of temperature unit to use. |
+| `step_mashin` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash in step type. |
+| `unit` | Text | `C\|F` | Type of temperature unit to use. |
 
 ### Updating Config Values
 
