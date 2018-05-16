@@ -40,6 +40,10 @@ _Note: the full type objects returned from the SDK contain more configuration th
 
 You can subscribe to actor events using the `onUpdate` function. Your registered function will be called with the following data as a tuple: (event_name, updated_actor). The `onUpdate` function itself returns a function that allows the caller to unsubscribe/deregister the listener at some point in the future.
 
+Possible Actor events:
+- `UPDATE_ACTOR`
+- `SWITCH_ACTOR`
+
 **Example event handler**
 ```javascript
 const unsubcribe = sdk.resources.actors.onUpdate((event_name, updated_actor) => 
