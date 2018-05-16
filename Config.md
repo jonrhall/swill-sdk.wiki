@@ -48,7 +48,7 @@ const updatedProperty = await config.brewery_name.setValue('MyTestBrewery4');
 
 You can subscribe to configuration updates using the `onUpdate` function. Your registered function will be called with the following data as a tuple: (event_name, updated_property). The `onUpdate` function itself returns a function that allows the caller to unsubscribe/deregister the listener at some point in the future.
 
-Possible Actor events:
+Possible configuration events:
 - `UPDATE_CONFIG`
 
 **Example event handler**
