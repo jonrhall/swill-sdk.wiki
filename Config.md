@@ -11,25 +11,25 @@ The Config object is responsible for basic CraftBeerPi system configuration via 
 
 This is Swill's best estimation of what each configurable property does.
 
-| Property | Type | Value Range | Description |
-| - | - | - | - |
-| `actor_cols` | Number | `[1-12]` | The width of an actor widget on the brewing dashboard. |
-| `brew_name | Text | `*` | The name of the current brew. |
-| `brewery_name` | Text | `*` | The name of the brewery. |
-| `buzzer` | Number | `[0-27]` | The buzzer GPIO pin. |
-| `buzzer_beep_level` | Text | `HIGH\|LOW` | The beeping level for the buzzer. |
-| `donation_notification` | Text | `YES\|NO` | Whether or not to enable the repeated donation notification. |
-| `kettle_cols` | Number | `[1-10]` | The width of the kettle widget on brewing dashboard. |
-| `port` | Number | `[0-9999]` | The port to serve the HTTP and Websocket servers on. |
-| `sensor_cols` | Number | `[1-10]` | The width of a sensor widget on the brewing dashboard. |
-| `setup` | Text | `YES\|NO` | Show the setup dialog. |
-| `step_boil` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default boil step type. |
-| `step_boil_kettle` | Number | `KettleId` | Default boil tun, specified by the id of the kettle. |
-| `step_chil` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default chill step type. |
-| `step_mash` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash step type. |
-| `step_mash_kettle` | Number | `KettleId` | Default mash tun, specified by the id of the kettle. |
-| `step_mashin` | Text | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash in step type. |
-| `unit` | Text | `C\|F` | Type of temperature unit to use. |
+| Property | Value Range | Description |
+| - | - | - |
+| `actor_cols` | `[1-12]` | The width of an actor widget on the brewing dashboard. |
+| `brew_name | `*` | The name of the current brew. |
+| `brewery_name` | `*` | The name of the brewery. |
+| `buzzer` | `[0-27]` | The buzzer GPIO pin. |
+| `buzzer_beep_level` | `HIGH\|LOW` | The beeping level for the buzzer. |
+| `donation_notification` | `YES\|NO` | Whether or not to enable the repeated donation notification. |
+| `kettle_cols` | `[1-10]` | The width of the kettle widget on brewing dashboard. |
+| `port` | `[0-9999]` | The port to serve the HTTP and Websocket servers on. |
+| `sensor_cols` | `[1-10]` | The width of a sensor widget on the brewing dashboard. |
+| `setup` | `YES\|NO` | Show the setup dialog. |
+| `step_boil` | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default boil step type. |
+| `step_boil_kettle` | `KettleId` | Default boil tun, specified by the id of the kettle. |
+| `step_chil` | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default chill step type. |
+| `step_mash` | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash step type. |
+| `step_mash_kettle` | `KettleId` | Default mash tun, specified by the id of the kettle. |
+| `step_mashin` | `BoilStep\|ChilStep\|MashInStep\|MashStep\|PumpStep` | Default mash in step type. |
+| `unit` | `C\|F` | Type of temperature unit to use. |
 
 ### Updating Config Values
 
