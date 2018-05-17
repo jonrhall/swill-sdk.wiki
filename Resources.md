@@ -1,6 +1,6 @@
 ## Top-Level Resources
 
-There are several resources that Swill SDK manages. Below are the details of those resources and links to pages where you can learn how to interact with them.
+Below are the details of the resources that Swill SDK manages as well as links to pages where you can learn how to interact with them.
 
 | Property | Wiki | Description |
 | - | - | - |
@@ -12,25 +12,35 @@ There are several resources that Swill SDK manages. Below are the details of tho
 
 ## Interacting with Resources
 
-Each top-level resource has some basic methods that can be called:
+### Getting a List of Resources
 
-| Method | Param | Return Type | Description |
-| - | - | - | - |
-| `get<<ResourceNameSingular>>Types` | _n/a_ | Promise | Gets a list of all the possible types available. |
-| `get<<ResourceNamePlural>>` | _n/a_ | Promise | Gets all of the instances of a given resource. |
-| `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a given resource.  |
+Each top-level resource has some basic methods that can be called. One getter function in particular on each resource will return a list of all the instances of that type. For the [Actors](./Actors) resource, it's `getActors()`, for the [Kettles](./Kettles) resource it's `getKettles()`, etc. This will be the primary way to control and interact with CraftBeerPi resources.
 
-For more information on the specific functions tied to each resource, visit the respective wiki page of the resource you're interested in.
-
-### Changing a resource
-Each instance of a resource returned from the API contains a `setState` method that allows the user to interact with and change the state of the resource's current configuration. `setState` is asynchronous and eventually returns an updated object with the properties you successfully submitted, assuming they were editable in the first place..
-
-**A code sample, setting a new state on a resource:**
+**An example of how to get all resources of a given type:**
 ```javascript
-const actors = await sdk.resources.getActors();
+const actors = await sdk.resources.actors.getActors();
+```
 
-// Change an actor's power level.
-const newActor = await actors[0].setState({power: 50});
+### Interacting with Instances of Resources
 
-newActor === actors[0] // true -- the setState method updates its actor instance and also returns the updated actor instance.
+Once you have a list of a resources instances, you can operate on them. All functions are async and return a Promise that resolves when the resource is officially updated in CraftBeerPi. Below are the common methods available to all resources.
+
+| Method | Param | Description |
+| - | - | - |
+| `setState` | Object | Merges a given object with the instance's own properties and submits it to CBPi to save. Resolves with the updated resource, and also edits the resource that `setState` was called on in-memory. |
+| `remove` | _n/a_ | Removes the instance of the resource from CBPi. |
+
+**An example of setting a new state on a resource:**
+```javascript
+const actors = await sdk.resources.actors.getActors();
+
+// Set a single state
+await actors[0].setState({name: 'NewActorName'});
+
+console.log(actors[0].name); // NewActorName
+
+// Set multiple states at the same time
+await actors[0].setState({name: 'NewActorNameTwo', power: 50});
+
+console.log(`${actors[0].name}, ${actors[0].power}`); // NewActorNameTwo, 50
 ```
