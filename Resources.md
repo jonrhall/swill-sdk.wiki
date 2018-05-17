@@ -12,7 +12,7 @@ There are several resources that Swill SDK manages. Below are the details of tho
 
 ## Interacting with Resources
 
-Each top-level resource has three methods that can be called*:
+Each top-level resource has some basic methods that can be called:
 
 | Method | Param | Return Type | Description |
 | - | - | - | - |
