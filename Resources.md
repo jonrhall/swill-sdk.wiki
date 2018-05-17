@@ -44,3 +44,16 @@ await actors[0].setState({name: 'NewActorNameTwo', power: 50});
 
 console.log(`${actors[0].name}, ${actors[0].power}`); // NewActorNameTwo, 50
 ```
+
+### Receiving Updates to Instances of Resources
+
+Each [Top-Level Resource](#top-level-resources) exposes an `onUpdate` function that allows clients to register event listeners with the resource. 
+
+**Example event handler:**
+```javascript
+const unsubcribe = sdk.resources.actors.onUpdate((event_name, updated_resource) => 
+  console.log(`${event_name}: ${JSON.stringify(updated_resource)}`));
+// When the resource is changed in any way, this log occurs:
+// UPDATE_ACTOR: { ... }
+unsubcribe (); // No more events
+```
