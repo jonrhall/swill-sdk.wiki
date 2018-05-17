@@ -6,6 +6,7 @@ Actors resources are heaters, pumps, power outlets--anything that you might want
 | - | - | - | - |
 | `getActorTypes` | _n/a_ | Promise | Fetches a list of all available actor types/properties. |
 | `getActors` | _n/a_ | Promise | Fetches a list of all available actors. |
+| `createActor` | Actor | Promise | Creates an actor with the given values. |
 | `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a given resource.  |
 | `setTimer` | (actor, seconds) | Promise | Toggles the `timer` state on a given actor for a given number of seconds. |
 
@@ -54,12 +55,13 @@ You can subscribe to actor events using the `onUpdate` function. Your registered
 Possible Actor events:
 - `UPDATE_ACTOR`
 - `SWITCH_ACTOR`
+- `DELETE_ACTOR`
 
 **Example event handler**
 ```javascript
 const unsubcribe = sdk.resources.actors.onUpdate((event_name, updated_actor) => 
   console.log(`${event_name}: ${JSON.stringify(updated_actor)}`));
 // When the actor is turned on/off, or any other action that triggers an update, this log occurs:
-// SWITCH_ACTOR: { ... }
+// UPDATE_ACTOR: { ... }
 unsubcribe (); // No more events
 ```
