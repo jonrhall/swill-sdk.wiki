@@ -22,8 +22,6 @@ Each top-level resource has three methods that can be called*:
 
 For more information on the specific functions tied to each resource, visit the respective wiki page of the resource you're interested in.
 
-_* Except the Config resource. Config is special, as it handles all system-level configuration for CraftBeerPi itself. [More info here.](./Config)_
-
 ### Changing a resource
 Each instance of a resource returned from the API contains a `setState` method that allows the user to interact with and change the state of the resource's current configuration. `setState` is asynchronous and eventually returns an updated object with the properties you successfully submitted, assuming they were editable in the first place..
 
