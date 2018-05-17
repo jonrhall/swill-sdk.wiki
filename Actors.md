@@ -37,6 +37,8 @@ const actors = await sdk.resources.actors.getActors();
 const updatedActor = await actors[0].setState({ state: 1 });  
 ```
 
+For more information on basic usage of resource instances, go to [Interacting with Resources](./Resources#interacting-with-resources).
+
 ## Types
 
 _Note: the full type objects returned from the SDK contain more configuration than is visible in the following table._
