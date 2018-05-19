@@ -66,6 +66,7 @@ You can subscribe to all Fermenter events using the `onUpdate` function.
 
 Possible Fermenter events:
 - `UPDATE_FERMENTER`
+- `UPDATE_FERMENTER_BREWNAME`
 - `UPDATE_FERMENTER_TARGET_TEMP`
 - `DELETE_FERMENTER`
 
