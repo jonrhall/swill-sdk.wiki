@@ -17,7 +17,7 @@ This is the collection of settings that represent an Actor resource. Below is th
 
 | Property | Type | Value Range | Description |
 | - | - | - | - |
-| `config` | Object | _n/a_ | An object of configurable properties based on the [actor type](#actor-types). |
+| `config` | Object | _n/a_ | An object of configurable properties based on the [actor type](#types). |
 | `hide` | Number | `0\|1` | Hide the actor on the dashboard. |
 | `id` | Number | Not Editable | The unique identifier for the actor. |
 | `instance` | Number | Not Editable | ??? |
