@@ -1,5 +1,5 @@
 ## Description
-Kettle resources are collections of a Kettle, sensor and agitator. The applied logic turns the Kettle on or off based on the sensor values.
+Kettle resources are collections of an [Actor](./Actor) and a [Sensor](./Sensor). The applied logic turns the actor on or off based on the sensor values.
 
 ## Methods
 
@@ -16,7 +16,7 @@ This is the collection of settings that represent a Kettle resource. Below is th
 
 | Property | Type | Value Range | Description |
 | - | - | - | - |
-| `agitator` | Number | _n/a_ | Unique ID of an [Actor](./Actor). |
+| `agitator` | Number | _n/a_ | Unique ID of an [Actor](./Actor) that's tied to something like a pump. |
 | `automatic` | null | `null` | ??? |
 | `config` | Object | _n/a_ | An object of configurable properties based on the [kettle type](#kettle-types). |
 | `heater` | Number | `0\|1` | Unique ID of an [Actor](./Actor) tied to a heating element. |
@@ -24,7 +24,7 @@ This is the collection of settings that represent a Kettle resource. Below is th
 | `instance` | Number | Not Editable | ??? |
 | `logic` | String | `Hysteresis` | The type of logic applied to the kettle's [Sensor](./Sensor) and [Actor](./Actor). |
 | `name` | String | `*` | The label for the Kettle. |
-| `sensor` | Number | Not Editable | The unique identifier for a [Sensor](./Sensor). |
+| `sensor` | Number | Sensor ID | The unique identifier for a [Sensor](./Sensor). |
 | `state` | Boolean | `true\|false` | The on/off state for the Kettle. `true` is on, `false` is off. |
 | `target_temp` | Number | Valid temperature | The target temperature used by the Kettle's logic to toggle an [Actor](./Actor). |
 
