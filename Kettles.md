@@ -18,7 +18,7 @@ This is the collection of settings that represent a Kettle resource. Below is th
 | - | - | - | - |
 | `agitator` | Number | _n/a_ | Unique ID of an [Actor](./Actor) that's tied to something like a pump. |
 | `automatic` | null | `null` | ??? |
-| `config` | Object | _n/a_ | An object of configurable properties based on the [kettle type](#kettle-types). |
+| `config` | Object | _n/a_ | An object of configurable properties based on the [kettle type](#types). |
 | `heater` | Number | `0\|1` | Unique ID of an [Actor](./Actor) tied to a heating element. |
 | `id` | Number | Not Editable | The unique identifier for the Kettle. |
 | `instance` | Number | Not Editable | ??? |
