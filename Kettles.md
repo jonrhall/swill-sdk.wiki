@@ -7,7 +7,7 @@ Kettle resources are collections of an [Actor](./Actor) and a [Sensor](./Sensor)
 | - | - | - | - |
 | `getKettleTypes` | _n/a_ | Promise | Fetches a list of all available Kettle types/properties. |
 | `getKettles` | _n/a_ | Promise | Fetches a list of all available Kettle resources. |
-| `createKettle` | Kettle | Promise | Creates an Kettle with the given values. |
+| `createKettle` | Kettle | Promise | Creates a Kettle with the given values. |
 | `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a Kettle.  |
 
 ## Kettle Resource
