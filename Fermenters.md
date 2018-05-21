@@ -21,11 +21,11 @@ This is the collection of settings that represent a Fermenter resource. Below is
 | `cooler` | Number | `0\|1` | Unique ID of an [Actor](./Actor) tied to a cooling element. |
 | `heater` | Number | `0\|1` | Unique ID of an [Actor](./Actor) tied to a heating element. |
 | `id` | Number | Not Editable | The unique identifier for the Fermenter. |
-| `logic` | String | `Hysteresis` | The type of logic applied to the Fermenter's 2 [Sensors](./Sensor) and [Actor](./Actor). |
+| `logic` | String | `Hysteresis` | The type of logic applied to the Fermenter's 2 [Sensors](./Sensors) and [Actor](./Actor). |
 | `name` | String | `*` | The label for the Fermenter. |
-| `sensor` | Number | Sensor ID | The unique identifier for a [Sensor](./Sensor). |
-| `sensor2` | Number | Sensor ID | The unique identifier for a second [Sensor](./Sensor). |
-| `sensor3` | Number | Sensor ID | The unique identifier for a third [Sensor](./Sensor). |
+| `sensor` | Number | Sensor ID | The unique identifier for a [Sensor](./Sensors). |
+| `sensor2` | Number | Sensor ID | The unique identifier for a second [Sensor](./Sensors). |
+| `sensor3` | Number | Sensor ID | The unique identifier for a third [Sensor](./Sensors). |
 | `state` | Boolean | `true\|false` | The on/off state for the Fermenter. `true` is on, `false` is off. |
 | `steps` | Array | _n/a_ | The ordered list of [Fermentation Steps](#fermentation-steps). |
 | `target_temp` | Number | Valid temperature | The target temperature used by the Fermenter's logic to toggle an [Actor](./Actor). |
