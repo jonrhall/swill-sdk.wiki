@@ -20,7 +20,7 @@ This is the collection of settings that represent a Sensor resource. Below is th
 | `config` | Object | _n/a_ | An object of configurable properties based on the [sensor type](#types). |
 | `hide` | Number | `0\|1` | Hide the sensor on the dashboard. |
 | `id` | Number | Not Editable | The unique identifier for the Sensor. |
-| `instance` | Object | { unit: \[C\|F\], value: Temperature } | Reports the sensor data, converted into the chosen temperature unit. |
+| `instance` | Object | `{ unit: \[C\|F\], value: Temperature }` | Reports the sensor data, converted into the chosen temperature unit. |
 | `mode` | String | `A` | ??? |
 | `name` | String | `*` | The label for the Sensor. |
 | `type` | String | `ONE_WIRE_SENSOR \| DummyTempSensor` | The type of sensor. |
