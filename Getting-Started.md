@@ -5,16 +5,16 @@ If you are running the your code on another machine, host or port entirely, you 
 
 | Property | Default Value | Description |
 | - | - | - |
-| `httpAddress` | `http://localhost:5000` | The HTTP address of the CBPi server to communicate with. |
-| `httpInterval` | `5000` | The interval with which to retrieve data from the CBPi server. |
-| `socketAddress` | `http://localhost:5000` | The WebSocket/Socket.IO address of the CBPi server. |
+| `server` | `http://localhost` | The address of CBPi server to communicate with. |
+| `port` | `5000` | The port of the CBPi server. |
+| `cacheInterval` | `5000` | The interval with which to retrieve new data from the CBPi server, in milliseconds. |
 
 **Sample code:**
 ```javascript
 const sdk = SwillSDK({
-  httpAddress: 'http://localhost:5000',
-  httpInterval: 5000,
-  socketAddress: 'http://localhost:5000'
+  server: 'http://192.168.1.123',
+  port: 5000,
+  cacheInterval: 10000
 });
 ```
 
