@@ -1,5 +1,5 @@
 ## Description
-Step resources contain data that allows CraftBeerPi to execute a series of steps in an automated fashion.
+Step resources contain data that allows CraftBeerPi to execute an ordered series of steps in an automated fashion.
 
 ## Methods
 
@@ -7,7 +7,15 @@ Step resources contain data that allows CraftBeerPi to execute a series of steps
 | - | - | - | - |
 | `getStepTypes` | _n/a_ | Promise | Fetches a list of all available Step types/properties. |
 | `getSteps` | _n/a_ | Promise | Fetches a list of all available Step resources. |
+| `clearStep` | _n/a_ | Promise | Clears all configured steps from CBPi memory. |
 | `createStep` | Step | Promise | Creates a Step with the given values. |
+| `nextStep` | _n/a_ | Promise | Start the step order. |
+| `startStep` | _n/a_ | Promise | Start the current step's timer. |
+| `startSteps` | _n/a_ | Promise | Start the step order. |
+| `reorderSteps` | Array | Promise | Reorder the configured steps, based on a given complete ordered list of all steps. |
+| `resetStep` | _n/a_ | Promise | Reset the currently running step. |
+| `resetSteps` | _n/a_ | Promise | Stop and reset the step order. |
+| `restartSteps` | _n/a_ | Promise | Stop and reset the step order, then start the step order again. |
 | `onUpdate` | Function | Unsubscribe function | A way to register for updates to any of the instances of a Step.  |
 
 ## Step Resource
