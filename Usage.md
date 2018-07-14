@@ -79,6 +79,8 @@ For example, this will happen when you attempt to run the [development server](#
 
 By default, CraftBeerPi3 does not support requests from origins other than its own. This can be remedied a few ways. Either move your files to the folder mentioned above so that they run on the same host and port as CBPi, or do the following to enable CORS support in CraftBeerPi3.
 
+We also take the time to expose the 'Content-Length' header in CraftBeerPi3 responses, so that logs can be queried for size before being downloaded by clients (officially supported via `sdk.logs.getDetails` function).
+
 #### Installing Flask-CORS
 1. From inside your CraftBeerPi3 directory (normally something like `~/craftbeerpi3/`), install [Flask-CORS](http://flask-cors.readthedocs.io/en/latest/)
 ```shell
@@ -91,13 +93,13 @@ import pprint
 import sys, os
 from flask import Flask, render_template, redirect
 from flask_socketio import SocketIO, emit
-from flask_cors import CORS # ADD THIS
+from flask_cors import CORS # ****** ADD THIS ********
 
 ...
 
 from modules.core.db import get_db
 
-CORS(app) # AND ALSO ADD THIS
+CORS(app, expose_headers=['Content-Length']) # ***** AND ALSO ADD THIS ******
 
 @app.route('/')
 def index():
